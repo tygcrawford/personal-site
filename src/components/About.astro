@@ -1,0 +1,13 @@
+---
+import ContentWrapper from './ContentWrapper.astro';
+import ContentHeader from './ContentHeader.astro';
+import type { About } from '../types';
+import data from '../data/about.json';
+
+const about: About = data;
+---
+
+<ContentWrapper>
+  <ContentHeader>About</ContentHeader>
+  <p>{about.description}</p>
+</ContentWrapper>

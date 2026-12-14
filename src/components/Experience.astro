@@ -1,0 +1,35 @@
+---
+import ContentWrapper from './ContentWrapper.astro';
+import ContentHeader from './ContentHeader.astro';
+import SkillsList from './SkillsList.astro';
+import type { Experience } from '../types';
+import data from '../data/experience.json';
+
+const experiences: Experience[] = data;
+---
+
+<ContentWrapper>
+  <ContentHeader>Experience</ContentHeader>
+  <div class="flex flex-col gap-6">
+    {
+      experiences.map((experience) => (
+        <div class="card">
+          <div class="items-center mb-4 sm:flex sm:flex-row sm:justify-between sm:items-center">
+            <div>
+              <h5>{experience.role}</h5>
+              <h6 class="font-semibold">{experience.company}</h6>
+            </div>
+            <div class="flex flex-col sm:items-end text-zinc-600 font-light text-sm">
+              <span>
+                {experience.startDate} - {experience.endDate}
+              </span>
+              <span>{experience.location}</span>
+            </div>
+          </div>
+          <p class="mb-4 text-zinc-600 font-light">{experience.description}</p>
+          <SkillsList skills={experience.skills} />
+        </div>
+      ))
+    }
+  </div>
+</ContentWrapper>

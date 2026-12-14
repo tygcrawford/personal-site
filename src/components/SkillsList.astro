@@ -1,0 +1,17 @@
+---
+interface Props {
+  skills: string[];
+}
+
+const { skills } = Astro.props;
+---
+
+<div class="flex flex-row flex-wrap gap-1.5">
+  {
+    skills.map((skill) => (
+      <span class="px-3 py-1 rounded-full text-xs border border-zinc-300 shadow-sm">
+        {skill}
+      </span>
+    ))
+  }
+</div>

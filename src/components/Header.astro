@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { About } from '../types';
+import data from '../data/about.json';
+
+const about: About = data;
+
+// Icon names come from the Ionicons set: https://icon-sets.iconify.design/ion/
+const socials = [
+  { id: 'github', href: 'https://github.com/tygcrawford', icon: 'ion:logo-github' },
+  { id: 'linkedin', href: 'https://www.linkedin.com/in/tygcrawford', icon: 'ion:logo-linkedin' },
+  { id: 'email', href: 'mailto:tygcrawford@gmail.com', icon: 'ion:mail' },
+];
+---
+
+<div class="lg:flex lg:flex-col lg:justify-between lg:h-full">
+  <div id="header-title">
+    <img
+      src="/images/headshot.jpg"
+      alt={about.name}
+      class="w-36 h-36 sm:w-48 sm:h-48 object-cover rounded-3xl shadow-md"
+    />
+    <h1 class="mt-8 text-4xl font-serif sm:text-5xl">{about.name}</h1>
+    <h2 class="mt-4 text-lg sm:text-xl">{about.title}</h2>
+    <p class="mt-2 max-w-xs leading-normal font-light sm:text-lg">
+      {about.blurb}
+    </p>
+    {/*
+    <nav class="mt-6 hidden lg:block">
+      <ul class="text-zinc-600 font-serif tracking-widest uppercase font-semibold flex flex-col gap-1">
+        <li><a href="#about" class="block w-1/3 transition-all hover:translate-x-4 hover:text-zinc-950">About</a></li>
+        <li><a href="#experience" class="block w-1/3 transition-all hover:translate-x-4 hover:text-zinc-950">Experience</a></li>
+        <li><a href="#projects" class="block w-1/3 transition-all hover:translate-x-4 hover:text-zinc-950">Projects</a></li>
+        <li><a href="#education" class="block w-1/3 transition-all hover:translate-x-4 hover:text-zinc-950">Education</a></li>
+        <li><a href="#skills" class="block w-1/3 transition-all hover:translate-x-4 hover:text-zinc-950">Skills</a></li>
+      </ul>
+    </nav>
+    */}
+  </div>
+  <ul
+    id="socials"
+    class="text-3xl flex flex-row justify-start gap-4 mt-6 transition-colors"
+  >
+    {
+      socials.map(({ id, href, icon }) => (
+        <li id={id}>
+          <a
+            href={href}
+            target={href.startsWith('mailto:') ? undefined : '_blank'}
+            class="social-button"
+          >
+            <span class="inline-block w-[1em] h-[1em] overflow-hidden">
+              <Icon name={icon} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

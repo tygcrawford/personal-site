@@ -1,0 +1,20 @@
+---
+import ContentWrapper from './ContentWrapper.astro';
+import ContentHeader from './ContentHeader.astro';
+import type { Education } from '../types';
+import data from '../data/education.json';
+
+const education: Education = data;
+---
+
+<ContentWrapper>
+  <ContentHeader>Education</ContentHeader>
+  <div class="card">
+    <h4>{education.degree}</h4>
+    <h5 class="font-semibold mb-4">{education.institution}</h5>
+    <p class="text-sm text-zinc-600 font-light">
+      {education.startDate} - {education.endDate}
+    </p>
+    <p class="text-sm text-zinc-600 font-light">{education.location}</p>
+  </div>
+</ContentWrapper>
