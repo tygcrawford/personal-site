@@ -1,0 +1,23 @@
+---
+import ContentWrapper from './ContentWrapper.astro';
+import ContentHeader from './ContentHeader.astro';
+import SkillsList from './SkillsList.astro';
+import type { SkillCategory } from '../types';
+import data from '../data/skills.json';
+
+const skillCategories: SkillCategory[] = data;
+---
+
+<ContentWrapper>
+  <ContentHeader>Skills</ContentHeader>
+  <div class="flex flex-col gap-6">
+    {
+      skillCategories.map((skillCategory) => (
+        <div class="card">
+          <h5 class="font-semibold mb-4">{skillCategory.name}</h5>
+          <SkillsList skills={skillCategory.skills} />
+        </div>
+      ))
+    }
+  </div>
+</ContentWrapper>
