@@ -1,6 +1,6 @@
 # personal-site
 
-My personal site, built with [Astro](https://astro.build) and Tailwind CSS and hosted on Cloudflare Pages.
+My personal site, built with [Astro](https://astro.build) and Tailwind CSS and hosted on Cloudflare Workers.
 
 ## Editing content
 
@@ -16,6 +16,8 @@ Requires Node 24 (see `.nvmrc`; run `nvm use`).
 | `npm run dev`     | Start the dev server at `localhost:4321`  |
 | `npm run build`   | Build the static site into `dist/`        |
 | `npm run preview` | Serve the built site locally              |
+| `npm run preview:cf` | Build and serve locally with Wrangler, as Cloudflare does |
+| `npm run deploy`  | Build and deploy to Cloudflare manually   |
 
 ## Deploying (Cloudflare Workers)
 
