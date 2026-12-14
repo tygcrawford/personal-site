@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import about from '../data/about.json';
+---
+
+<Base title={`Page not found | ${about.name}`}>
+  <main
+    class="mx-auto flex min-h-screen max-w-screen-xl flex-col justify-center px-6 py-12 md:px-12 md:py-20 lg:px-24"
+  >
+    <p class="font-serif text-lg uppercase tracking-widest font-semibold text-zinc-600">
+      404
+    </p>
+    <h1 class="mt-4 text-4xl font-serif sm:text-5xl">Page not found.</h1>
+    <p class="mt-4 max-w-md leading-normal font-light sm:text-lg">
+      Whatever was here has moved, or never existed in the first place.
+      The rest of the site is right where I left it.
+    </p>
+    <a
+      href="/"
+      class="mt-8 self-start p-3 px-5 bg-white border border-zinc-300 rounded-full shadow-sm font-medium transition-transform hover:scale-105"
+    >
+      &larr; Back home
+    </a>
+    <div class="mt-16"><Footer /></div>
+  </main>
+</Base>
