@@ -17,8 +17,11 @@ Requires Node 24 (see `.nvmrc`; run `nvm use`).
 | `npm run build`   | Build the static site into `dist/`        |
 | `npm run preview` | Serve the built site locally              |
 
-## Deploying (Cloudflare Pages)
+## Deploying (Cloudflare Workers)
 
-- Framework preset: **Astro**
+The repo is connected to Cloudflare Workers Builds; every push to `master` deploys. `wrangler.jsonc` tells Cloudflare to serve the static `dist/` folder.
+
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler versions upload`
+- Environment variable: `NODE_VERSION=24`
